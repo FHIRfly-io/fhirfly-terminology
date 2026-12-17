@@ -24,7 +24,7 @@ export class ConnectivityEndpoint {
    *
    * @example
    * ```ts
-   * const result = await client.connectivity.lookup("1234567890");
+   * const result = await client.connectivity.lookup("1234567893");
    *
    * console.log(`Provider: ${result.provider_summary.name}`);
    * console.log(`Found ${result.connectivity_targets.length} organization(s)`);
