@@ -107,6 +107,16 @@ export interface NpiCompact extends DisplayField {
 }
 
 /**
+ * A name an organization is also known by (DBA, former legal name or other), from NPPES.
+ * An organization's legal name can differ from the name people use: a hospital district
+ * may be registered under its legal name with the system's public name as a DBA.
+ */
+export interface OtherOrganizationName {
+  name: string;
+  type: "dba" | "former_legal_name" | "other";
+}
+
+/**
  * NPI lookup result - standard shape.
  * Core structured data for most API integrations.
  */
@@ -115,6 +125,8 @@ export interface NpiStandard extends DisplayField {
   entity_type: "individual" | "organization";
   name: PersonName | null;
   organization_name: string | null;
+  /** DBA, former and other organization names. Absent from API versions before it was added. */
+  other_organization_names?: OtherOrganizationName[];
   taxonomies: Omit<EnrichedTaxonomy, "definition">[];
   practice_address: NpiAddress | null;
   enumeration_date: string;
@@ -131,6 +143,8 @@ export interface NpiFull extends DisplayField {
   entity_type: "individual" | "organization";
   name: PersonName | null;
   organization_name: string | null;
+  /** DBA, former and other organization names. Absent from API versions before it was added. */
+  other_organization_names?: OtherOrganizationName[];
   taxonomies: EnrichedTaxonomy[];
   practice_address: NpiAddress | null;
   secondary_locations: SecondaryLocation[];

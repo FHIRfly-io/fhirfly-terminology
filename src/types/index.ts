@@ -40,6 +40,7 @@ export type {
   Deactivation,
   AuthorizedOfficial,
   OtherIdentifier,
+  OtherOrganizationName,
   NpiCompact,
   NpiStandard,
   NpiFull,
