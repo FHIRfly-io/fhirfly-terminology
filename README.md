@@ -373,9 +373,10 @@ for (const target of conn.connectivity_targets) {
 CMS claims editing and payment data. Requires the `claims.read` scope.
 
 ```typescript
-// NCCI PTP: Can these codes be billed together?
-const ncci = await client.claims.validateNcci("99213", "99214");
-console.log(ncci.data.can_bill_together); // true/false
+// NCCI PTP: does an edit pair these codes, and can a modifier bypass it?
+const ncci = await client.claims.validateNcci("20610", "76942");
+console.log(ncci.data.result); // "no_edit" | "modifier_allowed" | "not_allowed"
+console.log(ncci.data.edits[0]?.column2_code); // the code that is denied: "76942"
 console.log(ncci.data.summary);
 
 // MUE: Maximum units for a code

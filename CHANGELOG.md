@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- NCCI: `data.result` (`no_edit` | `modifier_allowed` | `not_allowed`), and on each edit `column1_code`, `column2_code` and `modifier_indicator_display`. `can_bill_together: false` alone did not say whether a modifier could make the pair payable, or which code would be denied.
+
 ## [0.14.1] - 2026-11-25
 
 ### Changed
