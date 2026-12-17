@@ -9,6 +9,7 @@ import type {
   MueLookupResponse,
   MueBatchResponse,
   PfsLookupResponse,
+  PfsLookupOptions,
   PfsBatchResponse,
   CoverageCheckResponse,
 } from "../types/claims.js";
@@ -183,11 +184,19 @@ export class ClaimsEndpoint {
    * console.log(`Work RVU: ${pfs.data.rvu.work}`);
    * console.log(`Non-facility payment: $${pfs.data.calculated_payment.non_facility}`);
    * console.log(`Facility payment: $${pfs.data.calculated_payment.facility}`);
+   *
+   * // What Medicare pays in Houston, TX (locality 18)
+   * const houston = await client.claims.lookupPfs("99213", { state: "TX", locality: "18" });
+   * console.log(`Houston: $${houston.data.locality_payment?.non_facility}`);
    * ```
    */
-  async lookupPfs(hcpcs: string): Promise<PfsLookupResponse> {
+  async lookupPfs(hcpcs: string, options?: PfsLookupOptions): Promise<PfsLookupResponse> {
+    const queryString = this.http.buildSearchQueryString({
+      state: options?.state,
+      locality: options?.locality,
+    });
     return this.http.get<PfsLookupResponse>(
-      `/v1/pfs/${encodeURIComponent(hcpcs)}`
+      `/v1/pfs/${encodeURIComponent(hcpcs)}${queryString}`
     );
   }
 

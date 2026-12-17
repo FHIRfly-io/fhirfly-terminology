@@ -1383,6 +1383,24 @@ describe("Endpoint lookup methods", () => {
         expect(result.data.rvu.work).toBe(1.3);
         expect(result.data.calculated_payment.non_facility).toBe(88.11);
       });
+
+      it("passes state and locality for a locality payment", async () => {
+        mockFetch.mockResolvedValueOnce(jsonResponse({ data: { hcpcs_code: "99213" }, meta: {} }));
+
+        await client.claims.lookupPfs("99213", { state: "TX", locality: "18" });
+
+        const [url] = mockFetch.mock.calls[0]!;
+        expect(url).toContain("/v1/pfs/99213?state=TX&locality=18");
+      });
+
+      it("sends no query string without options", async () => {
+        mockFetch.mockResolvedValueOnce(jsonResponse({ data: { hcpcs_code: "99213" }, meta: {} }));
+
+        await client.claims.lookupPfs("99213");
+
+        const [url] = mockFetch.mock.calls[0]!;
+        expect(String(url).endsWith("/v1/pfs/99213")).toBe(true);
+      });
     });
 
     describe("checkCoverage", () => {
