@@ -153,6 +153,7 @@ export type {
   NcciClaimType,
   NcciEditItem,
   NcciValidateData,
+  NcciResult,
   NcciValidateResponse,
   MueServiceType,
   MueLimitItem,

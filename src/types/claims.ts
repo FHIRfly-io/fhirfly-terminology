@@ -47,7 +47,13 @@ export interface ClaimsMeta {
  */
 export interface NcciEditItem {
   claim_type: NcciClaimType;
+  /** The comprehensive code, which is paid. */
+  column1_code: string;
+  /** The component code, denied when billed with column1_code unless a modifier applies. */
+  column2_code: string;
+  /** "0" no modifier bypasses the edit, "1" an NCCI-associated modifier can. */
   modifier_indicator: string;
+  modifier_indicator_display: string;
   modifier_allowed: boolean;
   effective_date: string | null;
   is_active: boolean;
@@ -57,9 +63,18 @@ export interface NcciEditItem {
 /**
  * NCCI PTP validation data.
  */
+/**
+ * - `no_edit`: NCCI PTP does not pair the codes (MUE, global surgery and payer rules may still apply).
+ * - `modifier_allowed`: the column 2 code is denied unless a qualifying modifier is appended to it.
+ * - `not_allowed`: the column 2 code is denied and no modifier bypasses the edit.
+ */
+export type NcciResult = "no_edit" | "modifier_allowed" | "not_allowed";
+
 export interface NcciValidateData {
   code1: string;
   code2: string;
+  result: NcciResult;
+  /** True only when no PTP edit applies: billable together without a modifier, as far as NCCI PTP goes. */
   can_bill_together: boolean;
   edits: NcciEditItem[];
   summary: string;

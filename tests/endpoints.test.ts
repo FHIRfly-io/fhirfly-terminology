@@ -1304,7 +1304,7 @@ describe("Endpoint lookup methods", () => {
       it("makes GET request with code1 and code2", async () => {
         mockFetch.mockResolvedValueOnce(
           jsonResponse({
-            data: { code1: "99213", code2: "99214", can_bill_together: true, edits: [], summary: "No edits found" },
+            data: { code1: "99213", code2: "99214", result: "no_edit", can_bill_together: true, edits: [], summary: "No edits found" },
             meta: { source: { name: "CMS NCCI" }, legal: { license: "public_domain" } },
           })
         );
@@ -1316,6 +1316,7 @@ describe("Endpoint lookup methods", () => {
         expect(url).toContain("code1=99213");
         expect(url).toContain("code2=99214");
         expect(result.data.can_bill_together).toBe(true);
+        expect(result.data.result).toBe("no_edit");
       });
     });
 
