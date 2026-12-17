@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.0] - 2026-12-17
+
+### Added
+- PFS: `lookupPfs(hcpcs, { state, locality })` returns `data.locality_payment`, the Medicare amount for that locality after its GPCI adjustment (`PfsLookupOptions`, `PfsLocalityPayment`). Every PFS response now has `data.payment_basis: "national"`, because `calculated_payment` is the national, unadjusted amount.
+- NPI: `other_organization_names` (`[{ name, type: "dba" | "former_legal_name" | "other" }]`) on the standard and full shapes, from the NPPES other-name file. NPI search also matches these names, so an organization can now be found by its DBA.
+
+### Changed
+- NPI examples use NPIs with a valid check digit (`1234567893`, `1987654328`). The API now rejects a malformed check digit with `400 invalid_npi` instead of `404`, so the old examples `1234567890` and `0987654321` no longer resolve.
+
 ## [0.15.0] - 2026-12-17
 
 ### Added

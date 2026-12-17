@@ -27,7 +27,7 @@ export class NpiEndpoint {
    *
    * @example
    * ```ts
-   * const npi = await client.npi.lookup("1234567890");
+   * const npi = await client.npi.lookup("1234567893");
    * console.log(npi.data.name);
    * ```
    */
@@ -45,8 +45,8 @@ export class NpiEndpoint {
    * @example
    * ```ts
    * const results = await client.npi.lookupMany([
-   *   "1234567890",
-   *   "0987654321"
+   *   "1234567893",
+   *   "1987654328"
    * ]);
    * ```
    */

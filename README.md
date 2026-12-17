@@ -23,7 +23,7 @@ const ndc = await client.ndc.lookup("58151-155-77");
 console.log(ndc.data.brand_name); // "Lipitor"
 
 // Look up a provider by NPI
-const npi = await client.npi.lookup("1234567890");
+const npi = await client.npi.lookup("1234567893");
 console.log(npi.data.name);
 ```
 
@@ -106,10 +106,10 @@ Batch lookups return per-item results and never throw for individual misses. Eac
 
 ```typescript
 // Single lookup
-const npi = await client.npi.lookup("1234567890");
+const npi = await client.npi.lookup("1234567893");
 
 // Batch lookup (up to 100)
-const results = await client.npi.lookupMany(["1234567890", "0987654321"]);
+const results = await client.npi.lookupMany(["1234567893", "1987654328"]);
 
 // Search for providers
 const results = await client.npi.search({
@@ -356,7 +356,7 @@ Discover how to reach a provider's organization electronically — FHIR endpoint
 
 ```typescript
 // Look up connectivity options for a provider
-const conn = await client.connectivity.lookup("1234567890");
+const conn = await client.connectivity.lookup("1234567893");
 
 console.log(conn.provider_summary.name);
 
@@ -391,7 +391,11 @@ const mueResults = await client.claims.lookupMueMany(["99213", "99214"]);
 // PFS/RVU: Fee schedule and relative value units
 const pfs = await client.claims.lookupPfs("99213");
 console.log(`Work RVU: ${pfs.data.rvu.work}`);
-console.log(`Non-facility payment: $${pfs.data.calculated_payment.non_facility}`);
+console.log(`Non-facility payment: $${pfs.data.calculated_payment.non_facility}`); // national (payment_basis)
+
+// Locality pricing: what Medicare pays in Houston, TX (locality 18)
+const houston = await client.claims.lookupPfs("99213", { state: "TX", locality: "18" });
+console.log(`Houston: $${houston.data.locality_payment?.non_facility}`);
 
 // Batch PFS (up to 100 codes)
 const pfsResults = await client.claims.lookupPfsMany(["99213", "99214", "99215"]);
