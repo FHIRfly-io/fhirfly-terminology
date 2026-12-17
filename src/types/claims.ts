@@ -174,6 +174,32 @@ export interface PfsIndicators {
 }
 
 /**
+ * Payment in one Medicare locality: (work RVU x work GPCI + PE RVU x PE GPCI +
+ * MP RVU x MP GPCI) x conversion factor.
+ */
+export interface PfsLocalityPayment {
+  mac: string;
+  state: string;
+  locality: string;
+  locality_name: string;
+  gpci: { work: number; pe: number; mp: number };
+  gpci_year: string | null;
+  non_facility: number;
+  facility: number;
+}
+
+/**
+ * Options for a PFS lookup. Pass a state (and, where the state has several Medicare
+ * localities, a 2-digit locality) to add that locality's payment.
+ */
+export interface PfsLookupOptions {
+  /** 2-letter state code, e.g. "TX" */
+  state?: string;
+  /** 2-digit Medicare locality number within the state, e.g. "18" (Houston) */
+  locality?: string;
+}
+
+/**
  * PFS/RVU lookup data for a single HCPCS code.
  */
 export interface PfsLookupData {
@@ -182,7 +208,12 @@ export interface PfsLookupData {
   status_code: string;
   rvu: PfsRvu;
   conversion_factor: number;
+  /** National amounts: total RVUs x conversion factor, no geographic adjustment. */
   calculated_payment: PfsPayment;
+  /** "national" when the API labels it; absent from API versions before it did. */
+  payment_basis?: "national";
+  /** Present when a state (and locality) was requested. */
+  locality_payment?: PfsLocalityPayment;
   indicators: PfsIndicators;
 }
 

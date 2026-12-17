@@ -166,6 +166,8 @@ export type {
   PfsIndicators,
   PfsLookupData,
   PfsLookupResponse,
+  PfsLookupOptions,
+  PfsLocalityPayment,
   PfsBatchResultItem,
   PfsBatchResponse,
   CoveragePolicyType,
